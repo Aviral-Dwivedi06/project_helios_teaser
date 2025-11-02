@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scene 2 — Control Room</title>
+  <link rel="stylesheet" href="../styles/scene2.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@100..900&family=Creepster&family=Indie+Flower&family=Manufacturing+Consent&family=Pacifico&family=Pixelify+Sans:wght@400..700&family=Playwrite+VN+Guides&display=swap" rel="stylesheet">
+</head>
+</head>
+<body>
+  <div class="scene-container">
+    <h1 class="fade-in">Control Room</h1>
+
+    <div class="story">
+      <p>The AI crackles to life: “Containment breach detected. Manual power reroute required. Warning: The safety regulator is offline. Direct current must be introduced gradually.”</p>
+      <p class="display">“Initiate power transfer through decreasing resistance to regulate current surge.”</p>
+      <p class="tag">Node A = 12Ω, Node B = 9Ω, Node C = 15Ω, Node D = 10Ω</p>
+    </div>
+
+    <div class="nodes">
+      <button class="node" data-node="A">A</button>
+      <button class="node" data-node="B">B</button>
+      <button class="node" data-node="C">C</button>
+      <button class="node" data-node="D">D</button>
+    </div>
+
+    <p id="result"></p>
+    <button id="nextBtn">Proceed to Scene 3</button>
+  </div>
+  <audio id="Scene2" src="/assets/sounds/Scene2.mp3" loop></audio>
+  <script src="../scripts/scene2.js"></script>
+</body>
+</html>
+

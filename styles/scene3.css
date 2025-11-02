@@ -1,0 +1,193 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: url("../assets/images/bg/Scene3.png") no-repeat center center fixed;
+  background-size: cover;
+  height: 100vh;
+  width: 100vw;
+  font-family: 'Creepster', cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #e0ffff;
+  overflow-y: auto;   /* always allow vertical scrolling */
+  overflow-x: hidden; /* disable horizontal scroll */
+  position: relative;
+}
+
+/* dark sci-fi glow overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.8) 100%);
+  z-index: 0;
+}
+
+.content {
+  z-index: 2;
+  background: rgba(10, 10, 10, 0.55);
+  border: 2px solid #ff005e;
+  box-shadow: 0 0 25px #ff005e, 0 0 40px rgba(0,255,255,0.25) inset;
+  border-radius: 20px;
+  width: 75%;
+  max-width: 900px;
+  padding: 40px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  animation: fadeIn 1.5s ease-out;
+}
+
+/* Bloody glowing text */
+h1 {
+  color: #ff0040;
+  font-size: 2.8rem;
+  text-shadow: 0 0 10px #ff0040, 0 0 25px #ff0040, 0 0 40px #8b0000;
+}
+
+p {
+  font-size: 1.3rem;
+  text-shadow: 0 0 8px #00ffff;
+  color: #e4ffff;
+  line-height: 1.6;
+}
+
+.symbols {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.symbol {
+  font-size: 2rem;
+  padding: 15px 25px;
+  border: 2px solid #00ffff;
+  background: rgba(15, 15, 15, 0.8);
+  border-radius: 12px;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  text-shadow: 0 0 6px #00ffff;
+}
+
+.symbol:hover:not(:disabled) {
+  background: #ff005e;
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #ff005e;
+}
+
+/* Correct and wrong effects */
+.symbol.selected-correct {
+  background: #ff005e;
+  color: white;
+  box-shadow: 0 0 25px #ff005e, 0 0 50px #ff005e;
+}
+
+.symbol.wrong {
+  animation: shake 0.4s;
+  background: #ff0000;
+  color: white;
+  box-shadow: 0 0 25px #ff0000;
+}
+
+/* Disable visual */
+.symbol:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#result {
+  margin-top: 30px;
+  font-size: 1.3rem;
+  color: #e4ffff;
+  text-shadow: 0 0 6px #00ffff;
+}
+
+#nextBtn {
+  margin-top: 35px;
+  padding: 12px 25px;
+  border: none;
+  background: #00ffff;
+  color: black;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  display: none;
+  font-family: 'Pixelify Sans', sans-serif;
+  box-shadow: 0 0 15px #00ffff;
+  transition: 0.3s;
+}
+
+#nextBtn:hover {
+  background: #ff005e;
+  color: white;
+  box-shadow: 0 0 25px #ff005e;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+
+
+/* ------------------------------------------------ */
+/* --- ADD THIS BLOCK FOR RESPONSIVE DESIGN --- */
+/* ------------------------------------------------ */
+
+@media (max-width: 768px) {
+  
+  /* Make the container scrollable */
+  .content {
+    width: 95%;
+    padding: 20px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  /* Reduce font sizes */
+  h1 {
+    font-size: 2rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+  }
+
+  #result {
+    font-size: 1.1rem;
+  }
+
+  /* Keep symbols in a row, but let them wrap */
+  .symbols {
+    flex-wrap: wrap;
+    gap: 15px; /* Reduce the gap */
+    margin-top: 20px;
+  }
+
+  /* Make symbols smaller */
+  .symbol {
+    font-size: 1.5rem;
+    padding: 10px 20px;
+  }
+
+  #nextBtn {
+    margin-top: 25px;
+  }
+}

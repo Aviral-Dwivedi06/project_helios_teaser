@@ -1,0 +1,79 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Creepster', cursive;
+  color: #e0e0e0;
+}
+
+body {
+  background: radial-gradient(circle at center, #000000 60%, #0a0010 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.intro-container {
+  text-align: center;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.logo {
+  width: 180px;
+  margin-bottom: 25px;
+  filter: drop-shadow(0 0 15px #ff0000);
+  animation: pulse 3s infinite alternate;
+}
+
+.title {
+  font-size: 3.5rem;
+  color: #ff0000;
+  letter-spacing: 4px;
+  text-shadow: 0 0 15px #ff0000, 0 0 30px #ff4500;
+  animation: glitch 3s infinite;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  margin: 20px 0 35px;
+  color: #bbbbbb;
+  text-shadow: 0 0 10px #ff0000;
+}
+
+button {
+  background: linear-gradient(90deg, #ff0000, #ff4500);
+  color: black;
+  border: none;
+  padding: 14px 40px;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 10px #ff0000;
+}
+
+button:hover {
+  background: #8b0000;
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #ff0000;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0% { filter: drop-shadow(0 0 10px #ff0000); }
+  100% { filter: drop-shadow(0 0 25px #ff4500); }
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 2px #ff0000, -2px -2px #00ffff; }
+  50% { text-shadow: -2px 2px #ff0000, 2px -2px #00ffff; }
+  100% { text-shadow: 2px -2px #ff0000, -2px 2px #00ffff; }
+}

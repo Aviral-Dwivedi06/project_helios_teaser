@@ -1,0 +1,249 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  background: url("../assets/images/bg/scene1-bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Creepster', cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ff0000;
+  position: relative;
+  overflow-y: auto;   /* always allow vertical scrolling */
+  overflow-x: hidden; /* disable horizontal scroll */
+}
+
+/* Pulsing red alarm overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle, rgba(255,0,0,0.05) 20%, rgba(0,0,0,0.8) 100%);
+  animation: alarmPulse 3s infinite;
+  z-index: 0;
+}
+@keyframes alarmPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+}
+
+.scene-container {
+  background: rgba(15, 15, 15, 0.6);
+  border: 2px solid #ff005e;
+  box-shadow: 0 0 40px #ff005e, 0 0 25px rgba(255,0,0,0.4) inset;
+  padding: 40px;
+  border-radius: 15px;
+  width: 70%;
+  max-width: 850px;
+  text-align: center;
+  z-index: 2;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 2s ease;
+}
+
+/* Story text */
+.story p {
+  font-size: 1.4rem;
+  text-shadow: 0 0 10px #ff005e, 0 0 20px #ff0000;
+  color: #ffbcbc;
+  line-height: 1.5;
+}
+
+.flicker {
+  animation: flickerText 2.5s infinite;
+}
+@keyframes flickerText {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.3; }
+}
+
+.glitch {
+  color: #ff4a7b;
+  animation: glitch 3s infinite;
+}
+@keyframes glitch {
+  0%, 100% { text-shadow: 2px 2px #ff005e, -2px -2px #00ffff; }
+  50% { text-shadow: -2px 2px #ff005e, 2px -2px #00ffff; }
+}
+
+/* Notes */
+.notes {
+  margin: 25px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.note {
+  padding: 10px 20px;
+  background: rgba(30, 30, 30, 0.8);
+  color: #00ffff;
+  border: 2px solid #00ffff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: 0.3s;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+.note:hover {
+  background: #ff005e;
+  color: white;
+  box-shadow: 0 0 25px #ff005e;
+  transform: scale(1.1);
+}
+
+.note-display {
+  color: #e4ffff;
+  text-shadow: 0 0 10px #00ffff;
+  margin-top: 15px;
+  font-size: 1.2rem;
+  animation: fadeInText 1s ease-in;
+}
+@keyframes fadeInText {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Input area */
+.input-section {
+  margin-top: 30px;
+}
+
+#codeInput {
+  padding: 10px;
+  font-size: 1.2rem;
+  border-radius: 5px;
+  border: 2px solid #00ffff;
+  background: #111;
+  color: #00ffff;
+  width: 130px;
+  text-align: center;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+#submitBtn {
+  padding: 10px 20px;
+  margin-left: 10px;
+  border: none;
+  border-radius: 5px;
+  background: #00ffff;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px #00ffff;
+  transition: 0.3s;
+}
+#submitBtn:hover {
+  background: #ff005e;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 0 30px #ff005e;
+}
+
+/* Result */
+#result {
+  margin-top: 25px;
+  font-size: 1.3rem;
+  color: #e4ffff;
+  text-shadow: 0 0 10px #00ffff;
+  animation: flickerText 3s infinite;
+}
+
+/* Fade-in base animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+/* Disabled state visual feedback */
+#submitBtn.disabled {
+  background: #222;
+  color: #555;
+  border: 1px solid #333;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.note:disabled {
+  background: #111;
+  color: #444;
+  border-color: #222;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+#codeInput:disabled {
+  background: #111;
+  color: #333;
+  border-color: #222;
+}
+
+
+/* ------------------------------------------------ */
+/* --- RESPONSIVE DESIGN BLOCK --- */
+/* ------------------------------------------------ */
+
+@media (max-width: 768px) {
+  
+  /* Make container fill more width and add scrolling if needed */
+  .scene-container {
+    width: 95%;
+    padding: 20px;
+    max-height: 90vh; /* Prevents overflow on short screens */
+    overflow-y: auto; /* Adds a scrollbar if content is too tall */
+  }
+
+  /* Reduce story font size */
+  .story p {
+    font-size: 1.1rem;
+  }
+
+  /* --- THIS IS THE UPDATED RULE --- */
+  /* Keep notes in a row but let them wrap */
+  .notes {
+    /* flex-direction: column; <-- REMOVED */
+    /* align-items: center; <-- REMOVED */
+    flex-wrap: wrap; /* Added this */
+    gap: 15px;
+  }
+  
+  .note {
+    font-size: 1rem;
+    /* width: 80%; <-- REMOVED */
+  }
+  
+  .note-display {
+    font-size: 1rem;
+  }
+
+  /* Stack the input and button */
+  .input-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  #codeInput {
+    font-size: 1rem;
+    width: 150px;
+  }
+  
+  #submitBtn {
+    margin-left: 0; /* Remove the margin */
+    width: 150px;
+  }
+  
+  #result {
+    font-size: 1.1rem;
+  }
+}

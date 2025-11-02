@@ -1,0 +1,71 @@
+/* Poster page styling */
+html,body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Creepster', cursive;
+  background: radial-gradient(circle at center, #000 40%, #080008 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;   /* always allow vertical scrolling */
+  overflow-x: hidden; /* disable horizontal scroll */
+}
+
+#poster-wrap {
+  width: 100%;
+  max-width: 1100px;
+  padding: 20px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#promo-poster {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.8), 0 0 30px rgba(255,0,0,0.12);
+  display: block;
+  margin: 0 auto;
+  transform: translateY(0);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+#promo-poster:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 50px rgba(255,0,0,0.18);
+}
+
+#poster-cta {
+  margin-top: 18px;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#poster-cta button {
+  font-family: 'Creepster', cursive;
+  background: linear-gradient(90deg, #ff4000, #ff005e);
+  color: #000;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.05rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+#poster-cta button:hover {
+  transform: translateY(-4px);
+  opacity: 0.95;
+}
+
+#small-info {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: #cfcfcf;
+  opacity: 0.9;
+}

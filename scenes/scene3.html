@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scene 3 — Laboratory Puzzle Cabinet</title>
+  <link rel="stylesheet" href="../styles/scene3.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="overlay"></div>
+
+  <div class="content">
+    <h1 class="fade-in">Laboratory Puzzle Cabinet</h1>
+    <p class="fade-in delayed">Find the keycard to unlock the exit corridor.</p>
+
+    <div class="symbols-container">
+      <p id="clue">
+        The display flickers, casting eerie shadows across the lab.<br>
+        A whisper from the intercom echoes: <em>"Only those who balance the forces shall prevail..."</em><br>
+        <em>"One carries the light of positivity, the other drifts in negativity."</em><br>
+        Choose wisely, or the circuit shall reject you.
+      </p>
+
+      <div class="symbols">
+        <button class="symbol" data-symbol="P">Proton</button>
+        <button class="symbol" data-symbol="E">Electron</button>
+        <button class="symbol" data-symbol="N">Neutron</button>
+        <button class="symbol" data-symbol="O">Oxygen</button>
+      </div>
+
+      <p id="result"></p>
+      <button id="nextBtn" style="display:none;">Proceed to Exit Corridor</button>
+    </div>
+  </div>
+
+  <audio id="incorrect" src="../assets/sounds/Incorrect.mp3" ></audio>
+  <audio id="Scene3" src="../assets/sounds/Scene3.mp3" loop></audio>
+  <script src="../scripts/scene3.js"></script>
+</body>
+</html>

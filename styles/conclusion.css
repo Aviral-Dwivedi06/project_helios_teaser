@@ -1,0 +1,89 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: black;
+  color: #00ffff;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Creepster', cursive;
+  overflow-y: auto;   /* always allow vertical scrolling */
+  overflow-x: hidden; /* disable horizontal scroll */
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(0,0,0,0.7) 10%, rgba(0,0,0,1) 80%);
+  top: 0;
+  left: 0;
+}
+
+.content {
+  text-align: center;
+  z-index: 2;
+}
+
+h1, p {
+  margin: 10px 0;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+
+.fade-in.delayed {
+  animation-delay: 0.2s;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.glitch-text {
+  margin-top: 30px;
+  font-size: 1.3rem;
+  position: relative;
+  animation: flicker 1.8s infinite alternate;
+  color: #ff005e;
+  text-shadow: 0 0 5px #ff005e, 0 0 10px #00ffff;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.2; }
+  20% { opacity: 1; text-shadow: 0 0 5px #00ffff; }
+  40% { opacity: 0.4; }
+  60% { opacity: 1; text-shadow: 0 0 10px #ff005e; }
+  80% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+button {
+  margin-top: 40px;
+  padding: 10px 25px;
+  border: none;
+  background: #00ffff;
+  color: black;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #ff005e;
+  color: white;
+}
+
+/* Fade-out effect for JS */
+.fade-out {
+  animation: fadeOut 1.2s forwards;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
